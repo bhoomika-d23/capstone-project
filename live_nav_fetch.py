@@ -1,15 +1,17 @@
-import csv
+
 import requests
-
-url="https://api.mfapi.in/mf/125497"
-response=requests.get(url)
-response.raise_for_status()
-
-parsed_data=response.json()
-if parsed_data:
-    headers = parsed_data[0].keys()
-    with open("live_nav_data.csv", "w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=headers)
-        writer.writeheader()
-        writer.writerows(parsed_data)
-        
+import pandas as pd
+url = "https://api.mfapi.in/mf/125497"
+response = requests.get(url)
+if response.status_code == 200:
+    data = response.json()
+    print("Fund Name:", data["meta"]["scheme_name"])
+    nav_data = data["data"]
+    df = pd.DataFrame(nav_data)
+    df["nav"] = pd.to_numeric(df["nav"])
+    df.to_csv("hdfc_top100_nav.csv", index=False)
+    print("\nData fetched successfully!")
+    print(df.head())
+    print("\nTotal records:", len(df))
+else:
+    print("Error fetching data:", response.status_code)

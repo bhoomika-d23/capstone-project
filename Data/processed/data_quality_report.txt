@@ -1,0 +1,5 @@
+DATA QUALITY REPORT
+Fund master codes: 5
+Matched in NAV : 5
+Missing in NAV : 0
+Status: PASS
